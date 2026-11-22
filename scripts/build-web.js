@@ -29,10 +29,11 @@ if (app) {
     fs.writeFileSync(f, kept.join('\n'));
   };
   strip('js/stages.js', '@web-only');
+  strip('js/main.js', '@web-only');
   // 取り除き忘れがあればビルドを止める
   for (const f of fs.readdirSync(path.join(out, 'js'))) {
     const text = fs.readFileSync(path.join(out, 'js', f), 'utf8');
-    if (/@web-only|__katana/.test(text)) throw new Error(`js/${f} に Web 版だけの部分が残っています`);
+    if (/@web-only|__katana|play\.google\.com|playLink/.test(text)) throw new Error(`js/${f} に Web 版だけの部分が残っています`);
   }
 }
 console.log(`built web assets into www/ (${app ? 'app' : 'web'}, ads: ${mode}, version: ${version})`);

@@ -82,6 +82,7 @@ function showTitle() {
     b.addEventListener('click', () => ads().showPrivacyOptions());
     foot.append(b);
   });
+  if (!NATIVE) wrap.append(playLink()); // @web-only
   wrap.append(foot);
   screen.append(wrap);
   // 刀身に光が流れる演出
@@ -109,6 +110,13 @@ function showTitle() {
   });
 }
 
+/* Web 版だけ：Google Play のアプリ版へのリンク（アプリ用のビルドでは行ごと取り除く） */
+function playLink() { // @web-only
+  const a = el('a', 'play-link', L('Android アプリ版（Google Play）', 'Android app (Google Play)')); // @web-only
+  a.href = 'https://play.google.com/store/apps/details?id=jp.techgym.kaji'; a.target = '_blank'; a.rel = 'noopener'; // @web-only
+  return a; // @web-only
+} // @web-only
+
 /* ---------------- 遊び方 ---------------- */
 function showHowto() {
   clearScreen();
@@ -125,6 +133,7 @@ function showHowto() {
   const hm = el('div', 'menu');
   hm.append(btn(L('鍛刀を始める', 'Start Forging'), 'primary big', () => withAd(newGame)), btn(L('戻る', 'Back'), 'big', () => withAd(showTitle)));
   wrap.append(hm);
+  if (!NATIVE) wrap.append(playLink()); // @web-only
   screen.append(wrap);
 }
 
