@@ -6,12 +6,13 @@ const Share = (() => {
   const gameUrl = () => SHARE_URL;
 
   function text(rec) {
-    const redo = rec.redo ? L(`（焼き直し${rec.redo}回）`, ` (re-quenched ×${rec.redo})`) : '';
+    const redo = rec.redo ? L('（焼き直し{n}回）', ' (re-quenched ×{n})', { n: rec.redo }) : '';
     return redo ? baseText(rec).replace(/\n#/, redo + '\n#') : baseText(rec);
   }
   function baseText(rec) {
     return EN
-      ? `I forged a katana in Katana Swordsmith!\n“${term(rec.name)}” — ${term(rec.rank)} (Total ${pts(rec.total)})\nSharpness ${pts(rec.sharp)} · Toughness ${pts(rec.tough)} · Beauty ${pts(rec.beauty)}\n#KatanaSwordsmith #katana`
+      ? fmt(tr('I forged a katana in Katana Swordsmith!\n“{name}” — {rank} (Total {total})\nSharpness {a} · Toughness {b} · Beauty {c}\n#KatanaSwordsmith #katana'),
+        { name: term(rec.name), rank: term(rec.rank), total: pts(rec.total), a: pts(rec.sharp), b: pts(rec.tough), c: pts(rec.beauty) })
       : `刀鍛冶で日本刀を一振り打った！\n号「${rec.name}」　${rec.rank}（総合${pts(rec.total)}）\n切れ味${pts(rec.sharp)}・強靭さ${pts(rec.tough)}・美しさ${pts(rec.beauty)}\n#刀鍛冶 #日本刀づくり`;
   }
 
@@ -25,14 +26,14 @@ const Share = (() => {
     bg.addColorStop(0, '#4a200c'); bg.addColorStop(0.5, '#1a0f09'); bg.addColorStop(1, '#0b0806');
     g.fillStyle = bg; g.fillRect(0, 0, W, H);
     g.strokeStyle = 'rgba(210,174,99,0.5)'; g.lineWidth = 2; g.strokeRect(24, 24, W - 48, H - 48);
-    const F = '"Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif';
+    const F = FONT;
     g.textAlign = 'left';
     g.fillStyle = '#d2ae63'; g.font = `600 26px ${F}`;
     g.fillText(L('刀鍛冶 ― 日本刀づくり', '刀鍛冶  KATANA SWORDSMITH'), 64, 84);
     g.fillStyle = '#f3ead8'; g.font = `800 64px ${F}`;
-    g.fillText(L(`号「${rec.name}」`, `“${term(rec.name)}”`), 64, 168);
+    g.fillText(L('号「{n}」', '“{n}”', { n: term(rec.name) }), 64, 168);
     g.fillStyle = '#b8a890'; g.font = `400 26px ${F}`;
-    g.fillText(L(`銘　${rec.smith ? rec.smith + '作' : '無銘'}`, rec.smith ? `made by ${rec.smith}` : 'unsigned'), 68, 214);
+    g.fillText((rec.smith ? L('銘　{s}作', 'made by {s}', { s: rec.smith }) : L('銘　無銘', 'unsigned')), 68, 214);
     Sword.draw(g, { ...swordOpt, x: 250, y: 330, length: 860, width: 74, sori: (rec.sori ?? 16) * 860 / 760, bg: '#120c08' });
     // 位の印
     g.save();

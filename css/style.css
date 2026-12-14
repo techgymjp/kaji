@@ -292,3 +292,18 @@ a.btn { text-decoration: none; display: inline-block; }
 .play-link::before { content: '▶'; font-size: 12px; color: #8fd49a; }
 .play-link:hover { background: rgba(70, 50, 28, .8); }
 .howto-page .play-link { display: flex; width: fit-content; }
+/* 言語の切り替え（セレクト） */
+.lang-select { appearance: none; -webkit-appearance: none; field-sizing: content; width: auto; max-width: 8.5em; text-overflow: ellipsis; letter-spacing: .04em; text-decoration: underline dotted; text-underline-offset: 4px; border-radius: 0; }
+#home { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.topbar { gap: 8px; }
+.topbar-right { flex-shrink: 0; }
+.lang-select option { background: #1a130e; color: #f3ead8; }
+@media (max-width: 400px) { .lang-select { max-width: 6.5em; } }
+/* 右から左の言語（アラビア語） */
+[dir="rtl"] .statbar em, [dir="rtl"] .detail dd { direction: ltr; unicode-bidi: isolate; }
+/* 言語ごとの書体（明朝体にない文字は、その言語の明朝・セリフ体で出す） */
+html:lang(ko) { --font: "Noto Serif KR", "Noto Serif CJK KR", "Batang", serif; }
+html:lang(zh-TW) { --font: "Noto Serif TC", "Noto Serif CJK TC", "PMingLiU", serif; }
+html:lang(vi) { --font: "Noto Serif", "Times New Roman", serif; }
+html:lang(th) { --font: "Noto Serif Thai", "Noto Sans Thai", serif; }
+html:lang(ar) { --font: "Noto Naskh Arabic", "Noto Sans Arabic", serif; }

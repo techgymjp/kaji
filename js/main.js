@@ -58,13 +58,13 @@ function showTitle() {
   wrap.innerHTML = `
     <p class="kicker">${L('日本刀づくり', 'THE ART OF THE JAPANESE SWORD')}</p>
     <h1 class="logo"><span>刀</span><span>鍛</span><span>冶</span></h1>
-    ${EN ? '<p class="logo-en">KATANA SWORDSMITH</p>' : ''}
+    ${EN ? `<p class="logo-en">${L('', 'KATANA SWORDSMITH')}</p>` : ''}
     <p class="lead">${L('叩いて、叩いて、叩いて——ジュワッ。<br>師匠の小槌に合わせて大鎚を振るい、世界に一振りの日本刀を打て。', 'Strike, strike, strike — hiss.<br>Swing the big hammer to your master’s rhythm and forge a one-of-a-kind katana.')}</p>`;
   wrap.append(c);
   const menu = el('div', 'menu');
   menu.append(
     btn(L('鍛刀を始める', 'Start Forging'), 'primary big', () => withAd(newGame)),
-    btn(L(`蔵を見る（${loadKura().length}）`, `Collection (${loadKura().length})`), '', () => showKura()),
+    btn(L('蔵を見る（{n}）', 'Collection ({n})', { n: loadKura().length }), '', () => showKura()),
     btn(L('遊び方', 'How to Play'), '', () => showHowto())
   );
   wrap.append(menu);
@@ -220,7 +220,7 @@ function showStageResult(i, score, comment) {
   const box = el('div', 'result-card');
   const [gr, cls] = score == null ? ['', ''] : grade(score);
   box.innerHTML = `
-    <p class="stage-no">${L(`第${s.no}の工程　${s.title}`, `STEP ${i + 1} · ${s.title}`)}</p>
+    <p class="stage-no">${L('第{no}の工程　{t}', 'STEP {i} · {t}', { no: s.no, i: i + 1, t: s.title })}</p>
     ${score == null ? `<p class="big-mark">${L('了', '✓')}</p>` : `<p class="big-mark ${cls}">${gr}</p><p class="score">${score}<small> / 100</small></p>`}
     <p class="comment">${comment || ''}</p>`;
   const last = i === STAGES.length - 1;
@@ -237,12 +237,12 @@ function showStageResult(i, score, comment) {
 
 /* ---------------- 鑑定 ---------------- */
 const RANKS = [
-  [92, '最上大業物', L('さいじょうおおわざもの', 'Supreme masterpiece'), L('天下に二つとない名刀。後世まで国の宝として伝えられよう。', 'A blade without equal under heaven, destined to be a national treasure. ')],
-  [82, '大業物', L('おおわざもの', 'Masterwork'), L('名工の手になる一振り。武士が家宝として伝える名刀である。', 'The work of a master — a sword a samurai family would pass down for generations. ')],
-  [70, '良業物', L('よきわざもの', 'Excellent'), L('切れ味・姿ともに優れた良刀。', 'A fine sword, excellent in both cutting and form. ')],
-  [58, '業物', L('わざもの', 'Good'), L('実用に足る、確かな出来の刀。', 'A solid, battle-worthy blade. ')],
-  [40, '数打物', L('かずうちもの', 'Mass-produced'), L('並の出来。まだまだ修業が必要だ。', 'Ordinary work. Much training remains. ')],
-  [0, '鈍刀', L('なまくら', 'Dull blade'), L('これでは大根も切れぬ…。師匠に叱られる出来だ。', 'This could not even cut a radish… Your master will not be pleased. ')]
+  [92, '最上大業物', L('さいじょうおおわざもの', 'Supreme masterpiece'), L('天下に二つとない名刀。後世まで国の宝として伝えられよう。', 'A blade without equal under heaven, destined to be a national treasure.')],
+  [82, '大業物', L('おおわざもの', 'Masterwork'), L('名工の手になる一振り。武士が家宝として伝える名刀である。', 'The work of a master — a sword a samurai family would pass down for generations.')],
+  [70, '良業物', L('よきわざもの', 'Excellent'), L('切れ味・姿ともに優れた良刀。', 'A fine sword, excellent in both cutting and form.')],
+  [58, '業物', L('わざもの', 'Good'), L('実用に足る、確かな出来の刀。', 'A solid, battle-worthy blade.')],
+  [40, '数打物', L('かずうちもの', 'Mass-produced'), L('並の出来。まだまだ修業が必要だ。', 'Ordinary work. Much training remains.')],
+  [0, '鈍刀', L('なまくら', 'Dull blade'), L('これでは大根も切れぬ…。師匠に叱られる出来だ。', 'This could not even cut a radish… Your master will not be pleased.')]
 ];
 
 function computeResult(st) {
@@ -258,6 +258,15 @@ function computeResult(st) {
   return { sharp: r3(sharp), tough: r3(tough), beauty: r3(beauty), total, rank };
 }
 
+/* 鑑定士の言葉（日本語以外は、英語の文を鍵に各言語の訳を引く） */
+const BEST_EN = {
+  kawa: 'The skin-steel forging is especially fine.', shin: 'The core steel is especially fine.', tsukuri: 'The lamination is especially fine.',
+  nobashi: 'The drawing out is especially fine.', quench: 'The quench is especially fine.'
+};
+const WORST_EN = {
+  kawa: 'The skin-steel forging leaves room for improvement.', shin: 'The core steel leaves room for improvement.', tsukuri: 'The lamination leaves room for improvement.',
+  nobashi: 'The drawing out leaves room for improvement.', quench: 'The quench leaves room for improvement.'
+};
 function appraiserWords(st, r) {
   const sc = st.scores;
   const names = EN ? { kawa: 'skin-steel forging', shin: 'core steel', tsukuri: 'lamination', nobashi: 'drawing out', quench: 'quench' } : { kawa: '皮鉄の鍛錬', shin: '心鉄', tsukuri: '造り込み', nobashi: '打ち延ばし', quench: '焼入れ' };
@@ -268,14 +277,18 @@ function appraiserWords(st, r) {
   const mk = st.marks || {};
   const nK = (mk.kinsuji || []).length, nF = (mk.flaws || []).length;
   if (EN) {
-    if (nK) parts.push(`Golden lines (kinsuji) flash within the hamon — proof you breathed as one with your master. `);
-    if (nF) parts.push(`${nF} forging flaw${nF > 1 ? 's' : ''} remain where beats were missed. `);
-    if (st.crack) parts.push('Sadly, a quench crack runs through the edge — it could never be used in battle. ');
-    parts.push(`The ${names[best[0]]} is especially fine. `);
-    if (worst[1] < 70) parts.push(`The ${names[worst[0]]} leaves room for improvement. `);
-    if (st.method === 'maru') parts.push('Being maru-gitae, it naturally lacks resilience. ');
-    const hn = st.hamonName === '自作' ? 'your own hamon' : `the ${term(st.hamonName)} hamon`;
-    parts.push(`The ${term(st.grainName || '板目肌')} is ${(st.purity ?? 0.8) >= 0.85 ? 'tight and refined' : 'somewhat coarse'}, and ${hn} is ${(st.hamonStrength ?? 1) > 0.7 ? 'bright and vivid' : 'faint'}.`);
+    const sp = s => s + (/^zh/.test(LANG) ? '' : ' ');
+    if (nK) parts.push(sp(tr('Golden lines (kinsuji) flash within the hamon — proof you breathed as one with your master.')));
+    if (nF) parts.push(sp(fmt(tr(nF > 1 ? '{n} forging flaws remain where beats were missed.' : '1 forging flaw remains where a beat was missed.'), { n: nF })));
+    if (st.crack) parts.push(sp(tr('Sadly, a quench crack runs through the edge — it could never be used in battle.')));
+    parts.push(sp(tr(BEST_EN[best[0]])));
+    if (worst[1] < 70) parts.push(sp(tr(WORST_EN[worst[0]])));
+    if (st.method === 'maru') parts.push(sp(tr('Being maru-gitae, it naturally lacks resilience.')));
+    const tight = (st.purity ?? 0.8) >= 0.85, vivid = (st.hamonStrength ?? 1) > 0.7;
+    parts.push(fmt(tr(tight ? 'The {grain} is tight and refined.' : 'The {grain} is somewhat coarse.'), { grain: term(st.grainName || '板目肌') }) + (/^zh/.test(LANG) ? '' : ' '));
+    parts.push(st.hamonName === '自作'
+      ? tr(vivid ? 'Your own hamon is bright and vivid.' : 'Your own hamon is faint.')
+      : fmt(tr(vivid ? 'The {hamon} hamon is bright and vivid.' : 'The {hamon} hamon is faint.'), { hamon: term(st.hamonName) }));
     return parts.join('');
   }
   if (nK) parts.push(`刃中に金筋が${nK > 1 ? nK + '筋' : ''}光る。師匠と呼吸が合った証である。`);
@@ -331,7 +344,7 @@ function markPanel(rec) {
   const list = el('ul', 'marks-list');
   chips.forEach(([n, name, desc], i) => {
     if (!n) return;
-    list.append(el('li', i >= 3 ? 'bad' : 'good', `<b>${name}</b><span>${i === 2 || i === 3 ? L(`${n}区画`, `${n} sections`) : `×${n}`}</span><small>${desc}</small>`));
+    list.append(el('li', i >= 3 ? 'bad' : 'good', `<b>${name}</b><span>${i === 2 || i === 3 ? L('{n}区画', '{n} sections', { n }) : `×${n}`}</span><small>${desc}</small>`));
   });
   box.append(el('p', 'marks-lead', L('あなたの拍子は、刀の模様として残った。', 'Your rhythm lives on in the patterns of the blade.')), list);
   return box;
@@ -362,8 +375,8 @@ function showAppraisal() {
   const head = el('div', 'appraisal-head');
   const renderHead = () => {
     head.innerHTML = EN
-      ? `<p class="kicker">CERTIFICATE OF APPRAISAL</p><h2 class="sword-name">“${term(rec.name)}”</h2>
-      <p class="mei">Signed: ${rec.smith ? 'made by ' + rec.smith : 'unsigned (mumei)'}</p>`
+      ? `<p class="kicker">${tr('CERTIFICATE OF APPRAISAL')}</p><h2 class="sword-name">${fmt(tr('“{n}”'), { n: term(rec.name) })}</h2>
+      <p class="mei">${rec.smith ? fmt(tr('Signed: made by {s}'), { s: rec.smith }) : tr('Signed: unsigned (mumei)')}</p>`
       : `<p class="kicker">鑑定書</p><h2 class="sword-name">号「${rec.name}」</h2>
       <p class="mei">銘　${rec.smith ? rec.smith + '作' : '無銘'}　${rec.smith ? '／ ' + rec.date : ''}</p>`;
   };
@@ -390,23 +403,23 @@ function showAppraisal() {
   const [PO, PC] = EN ? [' (', ')'] : ['（', '）'];
   const sc = state.scores;
   detail.innerHTML = `
-    <dt>${L('皮鉄', 'Skin')}</dt><dd>${pts(sc.kawa)}${PO}${L(`${state.folds}回`, `${state.folds}×`)}${PC}</dd>
+    <dt>${L('皮鉄', 'Skin')}</dt><dd>${pts(sc.kawa)}${PO}${L('{n}回', '{n}×', { n: state.folds })}${PC}</dd>
     <dt>${L('心鉄', 'Core')}</dt><dd>${pts(sc.shin)}</dd>
     <dt>${L('造り込み', 'Lamination')}</dt><dd>${pts(sc.tsukuri)}</dd>
     <dt>${L('打ち延ばし', 'Drawing')}</dt><dd>${pts(sc.nobashi)}</dd>
     <dt>${L('焼入れ', 'Quench')}</dt><dd>${pts(sc.quench)}${PO}${L('約', '~')}${state.quenchT}℃${PC}</dd>
-    <dt>${L('刃文', 'Hamon')}</dt><dd>${term(state.hamonName)}</dd>${state.redo ? `<dt>${L('焼き直し', 'Re-quench')}</dt><dd>${L(state.redo + '回', '×' + state.redo)}</dd>` : ''}`;
+    <dt>${L('刃文', 'Hamon')}</dt><dd>${term(state.hamonName)}</dd>${state.redo ? `<dt>${L('焼き直し', 'Re-quench')}</dt><dd>${L('{n}回', '{n}×', { n: state.redo })}</dd>` : ''}`;
   stats.append(detail);
   body.append(seal, stats);
   wrap.append(body);
-  wrap.append(el('p', 'verdict', `<strong>${L('鑑定士いわく：', 'The appraiser says: ')}</strong>${r.rank[3]}${appraiserWords(state, r)}`));
+  wrap.append(el('p', 'verdict', `<strong>${L('鑑定士いわく：', 'The appraiser says: ')}</strong>${r.rank[3]}${EN && !/^zh/.test(LANG) ? ' ' : ''}${appraiserWords(state, r)}`));
   if (!saved) wrap.append(el('p', 'note', L('※ ブラウザの設定により、蔵への保存ができませんでした。', '* Your browser settings prevented saving to the collection.')));
   else wrap.append(el('p', 'note', L('この刀は蔵に納められた。', 'This sword has been added to your collection.')));
   // 銘と号（任意）
   const naming = el('div', 'naming');
   naming.innerHTML = `
-    <label>${L('号（刀の名）', 'Sword name')}<input id="nm-name" maxlength="${EN ? 18 : 10}" value=""></label>
-    <label>${L('刀工名（銘）', 'Your name')}<input id="nm-smith" maxlength="${EN ? 14 : 8}" placeholder="${L('空欄は無銘', 'blank = unsigned')}" value=""></label>`;
+    <label>${L('号（刀の名）', 'Sword name')}<input id="nm-name" maxlength="${EN ? 20 : 10}" value=""></label>
+    <label>${L('刀工名（銘）', 'Your name')}<input id="nm-smith" maxlength="${EN ? 16 : 8}" placeholder="${L('空欄は無銘', 'blank = unsigned')}" value=""></label>`;
   const nmName = naming.querySelector('#nm-name'), nmSmith = naming.querySelector('#nm-smith');
   nmName.value = term(rec.name); nmSmith.value = rec.smith || '';
   let shareBox = Share.buttons(rec, swordOpt);
@@ -449,13 +462,13 @@ function showKura() {
     Sword.draw(g, { ...swordOptions(rec, 160, 66, 450, 36), bg: '#17120e' });
     item.append(c);
     item.append(el('div', 'kura-info', `
-      <h3>${L(`「${rec.name}」`, `“${term(rec.name)}”`)}<small>${rec.smith ? L(rec.smith + '作', 'by ' + rec.smith) : L('無銘', 'unsigned')}</small></h3>
-      <p><span class="rank-tag">${term(rec.rank)}</span> ${L('総合', 'Total')} ${pts(rec.total)}　${L(`切れ味 ${pts(rec.sharp)}・強靭さ ${pts(rec.tough)}・美しさ ${pts(rec.beauty)}`, `Sharp ${pts(rec.sharp)} · Tough ${pts(rec.tough)} · Beauty ${pts(rec.beauty)}`)}</p>
+      <h3>${L('「{n}」', '“{n}”', { n: term(rec.name) })}<small>${rec.smith ? L('{s}作', 'by {s}', { s: rec.smith }) : L('無銘', 'unsigned')}</small></h3>
+      <p><span class="rank-tag">${term(rec.rank)}</span> ${L('総合', 'Total')} ${pts(rec.total)}　${L('切れ味 {a}・強靭さ {b}・美しさ {c}', 'Sharp {a} · Tough {b} · Beauty {c}', { a: pts(rec.sharp), b: pts(rec.tough), c: pts(rec.beauty) })}</p>
       <p class="small">${EN
-        ? `${rec.method ? term(rec.method) + ' · ' : ''}${term(rec.hamonName) || ''} hamon · ${rec.folds} folds${rec.crack ? ' · <span class="bad">quench crack</span>' : ''}`
+        ? [rec.method ? term(rec.method) : '', rec.hamonName ? fmt(tr('{h} hamon'), { h: term(rec.hamonName) }) : '', fmt(tr('{n} folds'), { n: rec.folds }), rec.crack ? `<span class="bad">${tr('quench crack')}</span>` : ''].filter(Boolean).join(' · ')
         : `${rec.date || ''}　${rec.method ? rec.method + '・' : ''}${rec.hamonName || ''}の刃文・${rec.folds}回鍛錬${rec.crack ? '・<span class="bad">焼割れ</span>' : ''}`}</p>`));
     const del = btn(L('手放す', 'Remove'), 'small ghost', () => {
-      if (!confirm(L(`「${rec.name}」を蔵から手放しますか？`, `Remove “${term(rec.name)}” from your collection?`))) return;
+      if (!confirm(L('「{n}」を蔵から手放しますか？', 'Remove “{n}” from your collection?', { n: term(rec.name) }))) return;
       const l = loadKura(); l.splice(idx, 1); saveKura(l); showKura();
     });
     item.append(del);
@@ -521,11 +534,14 @@ if (NATIVE && Capacitor.Plugins && Capacitor.Plugins.App) {
 }
 document.getElementById('sound').textContent = L('音：入', 'SFX: On');
 document.getElementById('home').textContent = L('刀鍛冶', 'Katana Swordsmith');
-const langBtn = document.getElementById('lang');
-langBtn.textContent = EN ? '日本語' : 'English';
-langBtn.addEventListener('click', () => {
-  if (state && !confirm(L('言語を切り替えると作刀は中断されます。よろしいですか？', 'Switching language will abandon the current sword. Continue?'))) return;
-  setLang(EN ? 'ja' : 'en');
+/* 言語の切り替え（15言語） */
+const langSel = document.getElementById('lang');
+LANGS.forEach(([code, name]) => { const o = document.createElement('option'); o.value = code; o.textContent = name; langSel.append(o); });
+langSel.value = LANG;
+langSel.setAttribute('aria-label', 'Language');
+langSel.addEventListener('change', () => {
+  if (state && !confirm(L('言語を切り替えると作刀は中断されます。よろしいですか？', 'Switching language will abandon the current sword. Continue?'))) { langSel.value = LANG; return; }
+  setLang(langSel.value);
 });
 const bgmBtn = document.getElementById('bgm');
 bgmBtn.textContent = Music.enabled ? L('BGM：入', 'BGM: On') : L('BGM：切', 'BGM: Off');

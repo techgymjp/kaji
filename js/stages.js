@@ -393,7 +393,7 @@ function stageKatana({ root, scope, state, finish, section }) {
         purity += (1 - purity) * 0.03 * q;
         if (st.last) {
           if (seam > 0.3) { purity -= 0.02 * seam; say(L('鍛着が甘い…', 'Weak weld…'), 1); }
-          else say(L(`${folds}回目、鍛着！`, `Fold ${folds} welded!`), 1);
+          else say(L('{n}回目、鍛着！', 'Fold {n} welded!', { n: folds }), 1);
           seam = 0;
         }
       }
@@ -524,7 +524,7 @@ function stageKatana({ root, scope, state, finish, section }) {
   }
 
   function label(text, x, y) {
-    g.font = `bold ${Math.round(fs(c, 16, 1.8) / cam.z)}px "Shippori Mincho", serif`;
+    g.font = `bold ${Math.round(fs(c, 16, 1.8) / cam.z)}px ${FONT}`;
     g.textAlign = 'center'; g.fillStyle = 'rgba(255,230,200,0.85)';
     g.fillText(text, x, y);
   }
@@ -645,7 +645,7 @@ function stageKatana({ root, scope, state, finish, section }) {
     Sword.draw(g, { x: 130, y, length: 640, width: 52, sori, nakago: true, habaki: false, polish: 0.2, folds: 8, seed: 7, hamon: yk.hamon, heat, clay, shadow: false, bg: '#050302', crack: cracked });
     if (cracked && !yk.crackSounded) { yk.crackSounded = true; Sound.crack(); }
     if (cracked && t > 3.4) {
-      g.font = `bold ${fs(c, 34, 1.5)}px "Shippori Mincho", serif`; g.textAlign = 'center';
+      g.font = `bold ${fs(c, 34, 1.5)}px ${FONT}`; g.textAlign = 'center';
       g.fillStyle = `rgba(255,120,95,${clamp((t - 3.4) * 3, 0, 1)})`;
       g.fillText(L('焼割れ…', 'Quench crack…'), 430, 120);
     }
@@ -654,7 +654,7 @@ function stageKatana({ root, scope, state, finish, section }) {
     else if (t < 3.6) {
       const k = t - 2.4;
       g.save();
-      g.font = `900 ${fs(c, 64, 1.5)}px "Shippori Mincho", serif`;
+      g.font = `900 ${fs(c, 64, 1.5)}px ${FONT}`;
       g.textAlign = 'center';
       g.fillStyle = `rgba(255,240,215,${clamp(1.2 - k, 0, 1)})`;
       g.translate(430, 150); g.scale(1 + k * 0.15, 1 + k * 0.15);
@@ -774,7 +774,7 @@ function stageKatana({ root, scope, state, finish, section }) {
         gr.addColorStop(0, `rgba(${col},${a})`); gr.addColorStop(1, `rgba(${col},0)`);
         g.fillStyle = gr; g.fillRect(x, y, w, h);
       });
-      g.font = `bold ${Math.round(15 * uk)}px "Shippori Mincho", serif`;
+      g.font = `bold ${Math.round(15 * uk)}px ${FONT}`;
       g.textAlign = 'center';
       g.fillStyle = turn === 'you' ? 'rgba(255,220,150,0.95)' : 'rgba(200,210,225,0.8)';
       g.fillText(turn === 'you' ? L('返す', 'Echo') : L('聴く', 'Listen'), VW / 2, 12 + 15 * uk);
@@ -782,7 +782,7 @@ function stageKatana({ root, scope, state, finish, section }) {
     // 判定
     if (lastJudge && time - lastJudge.t < 0.5) {
       const k = (time - lastJudge.t) / 0.5;
-      g.font = `bold ${Math.round(18 * uk)}px "Shippori Mincho", serif`;
+      g.font = `bold ${Math.round(18 * uk)}px ${FONT}`;
       g.textAlign = 'center';
       g.fillStyle = lastJudge.grade === 'perfect' ? `rgba(255,224,140,${1 - k})` : lastJudge.grade === 'good' ? `rgba(240,230,210,${1 - k})` : `rgba(200,150,130,${1 - k})`;
       g.fillText(lastJudge.text, VW / 2, 12 + 40 * uk - k * 6 * uk);
@@ -802,10 +802,10 @@ function stageKatana({ root, scope, state, finish, section }) {
     g.fillRect(0, VH / 2 - 50, VW, 120);
     g.textAlign = 'center';
     g.fillStyle = `rgba(210,174,99,${a})`;
-    g.font = `${fs(c, 18, 1.6)}px "Shippori Mincho", serif`;
-    g.fillText(L(`其の${s.no}`, `PART ${curView + 1}`), VW / 2, VH / 2 - 12);
+    g.font = `${fs(c, 18, 1.6)}px ${FONT}`;
+    g.fillText(L('其の{no}', 'PART {i}', { no: s.no, i: curView + 1 }), VW / 2, VH / 2 - 12);
     g.fillStyle = `rgba(255,240,220,${a})`;
-    g.font = `bold ${fs(c, 40, 1.5)}px "Shippori Mincho", serif`;
+    g.font = `bold ${fs(c, 40, 1.5)}px ${FONT}`;
     g.fillText(s.title, VW / 2, VH / 2 + 38);
     g.restore();
   }
@@ -896,7 +896,7 @@ function stageKatana({ root, scope, state, finish, section }) {
         if (foldAnim >= 1) {
           foldAnim = -1; len /= 2; notch = false; seam = 1;
           folds++; carbon -= 0.04;
-          say(L(`${folds}回目の折り返し`, `Fold ${folds}`), 0.9);
+          say(L('{n}回目の折り返し', 'Fold {n}', { n: folds }), 0.9);
         }
       }
     } else if (mode === 'yaki') {
@@ -921,16 +921,16 @@ function stageKatana({ root, scope, state, finish, section }) {
     let laneBottom = 0;
     if (mode === 'play') laneBottom = drawTurn();
     if (combo >= 2 && mode === 'play') {
-      g.font = `bold ${fs(c, 22, 1.8)}px "Shippori Mincho", serif`; g.fillStyle = '#ffd77a'; g.textAlign = 'left';
+      g.font = `bold ${fs(c, 22, 1.8)}px ${FONT}`; g.fillStyle = '#ffd77a'; g.textAlign = 'left';
       g.fillText(`${combo} ${L('連', 'combo')}`, 18, VH - 16);
     }
     if (now < reheatUntil && mode === 'play') {
-      g.font = `bold ${fs(c, 20, 1.7)}px "Shippori Mincho", serif`; g.textAlign = 'center'; g.fillStyle = '#ffe2b0';
+      g.font = `bold ${fs(c, 20, 1.7)}px ${FONT}`; g.textAlign = 'center'; g.fillStyle = '#ffe2b0';
       g.fillText(L('沸かし直し', 'Reheating'), VW / 2, laneBottom + fs(c, 26, 1.7));
     }
     if (bannerT > 0) drawBanner();
     if (msgT > 0 && mode === 'play') {
-      g.font = `bold ${fs(c, 22, 1.6)}px "Shippori Mincho", serif`; g.textAlign = 'center';
+      g.font = `bold ${fs(c, 22, 1.6)}px ${FONT}`; g.textAlign = 'center';
       g.fillStyle = `rgba(255,236,200,${clamp(msgT * 2, 0, 1)})`;
       g.fillText(msg, VW / 2, laneBottom + fs(c, 52, 1.6));
     }
