@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- 端末の言語が ko のときのアプリ名 -->
+    <string name="app_name">카타나 대장장이</string>
+    <string name="title_activity_main">카타나 대장장이</string>
+</resources>

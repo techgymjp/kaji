@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- 端末の言語が it のときのアプリ名 -->
+    <string name="app_name">Forgiatore di Katana</string>
+    <string name="title_activity_main">Forgiatore di Katana</string>
+</resources>

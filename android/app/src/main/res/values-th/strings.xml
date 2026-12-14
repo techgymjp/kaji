@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- 端末の言語が th のときのアプリ名 -->
+    <string name="app_name">ช่างตีดาบคาตานะ</string>
+    <string name="title_activity_main">ช่างตีดาบคาตานะ</string>
+</resources>

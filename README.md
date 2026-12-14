@@ -21,8 +21,13 @@
 
 ## 言語 / Language
 
-日本語と英語に対応しています。画面右上のボタンで切り替えるか、URL に `?lang=en` / `?lang=ja` を付けて開きます。
-English is supported: use the language button at the top right, or open the page with `?lang=en`.
+15 言語に対応しています：日本語・英語・スペイン語・ポルトガル語・ドイツ語・フランス語・イタリア語・韓国語・中国語（繁体字）・インドネシア語・ロシア語・ベトナム語・トルコ語・タイ語・アラビア語（右から左の表示）。
+端末の言語で自動的に選ばれ、画面右上の言語の欄で切り替えられます。URL に `?lang=en` などを付けても選べます（`ja` `en` `es` `pt` `de` `fr` `it` `ko` `zh-TW` `id` `ru` `vi` `tr` `th` `ar`）。
+
+- 日本語以外の文言は `lang/<言語>.js` にあります。英語の文を鍵にして訳を引き、訳がない文は英語で出ます。
+- Android のアプリ名は `android/app/src/main/res/values-<言語>/strings.xml` にあります。
+
+Available in 15 languages; picked from the device language, switchable at the top right, or with `?lang=xx`.
 
 ## 技術
 

@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- 端末の言語が pt のときのアプリ名 -->
+    <string name="app_name">Ferreiro de Katanas</string>
+    <string name="title_activity_main">Ferreiro de Katanas</string>
+</resources>
