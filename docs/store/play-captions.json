@@ -1,0 +1,17 @@
+{
+ "ja": ["師匠と呼吸を合わせて\n日本刀を打つ", "聴いて、返す。", "叩くだけで\n刀の姿へ", "焼入れの瞬間\n「ジュワッ！」", "叩いた出来が\n刃文に残る"],
+ "en": ["Forge a katana\nto the rhythm", "Listen. Echo.", "Just tap to\nshape the blade", "The quench —\nHSSSS!", "Your rhythm lives\nin the hamon"],
+ "es": ["Forja una katana\nal ritmo", "Escucha. Responde.", "Solo toca para\ndar forma a la hoja", "El temple:\n¡FSSSS!", "Tu ritmo queda\nen el hamon"],
+ "pt": ["Forje uma katana\nno ritmo", "Ouça. Responda.", "Só toque para\nmoldar a lâmina", "A têmpera:\nTSSSS!", "Seu ritmo fica\nno hamon"],
+ "de": ["Schmiede ein Katana\nim Rhythmus", "Hören. Antworten.", "Einfach tippen und\ndie Klinge formen", "Das Härten:\nZISCH!", "Dein Rhythmus lebt\nim Hamon weiter"],
+ "fr": ["Forgez un katana\nen rythme", "Écoutez. Répondez.", "Tapez pour\nfaçonner la lame", "La trempe :\nPSSHHH !", "Votre rythme vit\ndans le hamon"],
+ "it": ["Forgia una katana\na ritmo", "Ascolta. Rispondi.", "Tocca per\nplasmare la lama", "La tempra:\nFSSSS!", "Il tuo ritmo vive\nnell’hamon"],
+ "ko": ["리듬에 맞춰\n일본도를 벼리다", "듣고, 따라 친다.", "두드리기만 하면\n칼의 모습으로", "담금질의 순간\n치이익!", "두드린 솜씨가\n칼날 무늬로 남는다"],
+ "zh-TW": ["跟著節奏\n鍛造日本刀", "聆聽，回應。", "只要敲打\n就能成形", "淬火瞬間\n「嘶——！」", "敲打的成果\n化為刃文"],
+ "id": ["Tempa katana\nmengikuti irama", "Dengar. Balas.", "Cukup ketuk untuk\nmembentuk bilah", "Saat celup:\nCESSS!", "Iramamu terukir\npada hamon"],
+ "ru": ["Куй катану\nв ритме", "Слушай. Повторяй.", "Просто стучи —\nи клинок готов", "Закалка:\nПШШШ!", "Твой ритм\nостаётся в хамоне"],
+ "vi": ["Rèn katana\ntheo nhịp điệu", "Nghe. Đáp lại.", "Chỉ cần gõ để\ntạo hình lưỡi kiếm", "Khoảnh khắc tôi:\nXÈÈÈ!", "Nhịp điệu của bạn\nhằn trên hamon"],
+ "tr": ["Ritimle\nkatana döv", "Dinle. Karşılık ver.", "Sadece dokun,\nbıçağa şekil ver", "Su verme anı:\nCIZZZ!", "Ritmin\nhamonda yaşar"],
+ "th": ["ตีดาบคาตานะ\nตามจังหวะ", "ฟัง แล้วตีตาม", "แค่แตะ\nก็ขึ้นรูปดาบ", "จังหวะชุบแข็ง\nฉ่า!", "จังหวะของคุณ\nกลายเป็นลายดาบ"],
+ "ar": ["اطرق سيف كاتانا\nعلى الإيقاع", "استمع. ثم أجب.", "انقر فقط\nلتشكيل النصل", "لحظة السقي:\nتشششش!", "إيقاعك يبقى\nفي نقش النصل"]
+}

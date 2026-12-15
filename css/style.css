@@ -307,3 +307,9 @@ html:lang(zh-TW) { --font: "Noto Serif TC", "Noto Serif CJK TC", "PMingLiU", ser
 html:lang(vi) { --font: "Noto Serif", "Times New Roman", serif; }
 html:lang(th) { --font: "Noto Serif Thai", "Noto Sans Thai", serif; }
 html:lang(ar) { --font: "Noto Naskh Arabic", "Noto Sans Arabic", serif; }
+/* ロゴ（刀・鍛・冶）は右から左の言語でも左から右に並べる */
+.logo { direction: ltr; }
+/* タイ語・アラビア語は字間を空けると文字の形が崩れるため、字間を詰める */
+html:lang(th) *, html:lang(ar) * { letter-spacing: 0 !important; }
+/* 韓国語は語の途中で改行しない */
+html:lang(ko) { word-break: keep-all; }
