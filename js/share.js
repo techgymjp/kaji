@@ -1,13 +1,15 @@
 'use strict';
 /* 鑑定結果のシェア：SNS 用の画像（1200×630）とテキストを作る */
 const Share = (() => {
-  /* シェアで案内するページ（ゲームの紹介記事） */
-  const SHARE_URL = 'https://techgym.jp/column/claude-code-game-kaji/';
+  /* シェアで案内するページ（Web 版のゲーム。GitHub Pages） */
+  const SHARE_URL = 'https://techgymjp.github.io/kaji/';
   const gameUrl = () => SHARE_URL;
 
   function text(rec) {
     const redo = rec.redo ? L('（焼き直し{n}回）', ' (re-quenched ×{n})', { n: rec.redo }) : '';
-    return redo ? baseText(rec).replace(/\n#/, redo + '\n#') : baseText(rec);
+    const t = redo ? baseText(rec).replace(/\n#/, redo + '\n#') : baseText(rec);
+    // 全言語の共有文の最後（ハッシュタグの行）に #techgym を付ける（二重には付けない）
+    return /#techgym\b/i.test(t) ? t : t + ' #techgym';
   }
   function baseText(rec) {
     return EN
