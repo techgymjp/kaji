@@ -14,9 +14,16 @@ const NATIVE = !!(window.Capacitor && Capacitor.isNativePlatform && Capacitor.is
 const NOOP_ADS = { available: false, canReward: false, privacyOptionsRequired: false, initDone: Promise.resolve(),
   setBanner() {}, async showInterstitial() {}, async showRewarded() { return 'unavailable'; }, showPrivacyOptions() {} };
 const ads = () => window.Ads || NOOP_ADS;
-/* 全画面広告を出してから（閉じられてから）次へ進む */
+/* 全画面広告を出してから（閉じられてから）次へ進む。
+   広告がコンテンツより多くならないよう（AdMob のポリシー）、出すのは 1 振り打ち終えた後（鑑定の画面から次へ進むとき）だけ。
+   さらに前に出してから 3 分たつまでは出さない */
+const INTER_GAP = 3 * 60 * 1000;
+let lastInter = 0;
 async function withAd(next) {
-  await ads().showInterstitial(1500);
+  if (Date.now() - lastInter >= INTER_GAP) {
+    lastInter = Date.now();
+    await ads().showInterstitial(1500);
+  }
   next();
 }
 
@@ -49,7 +56,7 @@ function renderHud(active) {
 function showTitle() {
   clearScreen();
   current = 'title';
-  ads().setBanner(true);
+  ads().setBanner(false);
   Music.setMood('calm');
   renderHud(-1);
   scope = makeScope();
@@ -63,7 +70,7 @@ function showTitle() {
   wrap.append(c);
   const menu = el('div', 'menu');
   menu.append(
-    btn(L('鍛刀を始める', 'Start Forging'), 'primary big', () => withAd(newGame)),
+    btn(L('鍛刀を始める', 'Start Forging'), 'primary big', () => newGame()),
     btn(L('蔵を見る（{n}）', 'Collection ({n})', { n: loadKura().length }), '', () => showKura()),
     btn(L('遊び方', 'How to Play'), '', () => showHowto())
   );
@@ -121,7 +128,7 @@ function playLink() { // @web-only
 function showHowto() {
   clearScreen();
   current = 'howto';
-  ads().setBanner(true);
+  ads().setBanner(false);
   Music.setMood('calm');
   const wrap = el('section', 'page howto-page');
   wrap.append(el('h2', '', L('遊び方', 'How to Play')));
@@ -131,7 +138,7 @@ function showHowto() {
   VIEW_SECTIONS.forEach(s => list.append(el('li', '', `<h3><span class="no">${s.no}</span>${s.title}</h3><p>${s.how}</p>`)));
   wrap.append(list);
   const hm = el('div', 'menu');
-  hm.append(btn(L('鍛刀を始める', 'Start Forging'), 'primary big', () => withAd(newGame)), btn(L('戻る', 'Back'), 'big', () => withAd(showTitle)));
+  hm.append(btn(L('鍛刀を始める', 'Start Forging'), 'primary big', () => newGame()), btn(L('戻る', 'Back'), 'big', () => showTitle()));
   wrap.append(hm);
   if (!NATIVE) wrap.append(playLink()); // @web-only
   screen.append(wrap);
@@ -498,18 +505,16 @@ function closePause() { if (pauseEl) { pauseEl.remove(); pauseEl = null; } }
 function pauseGame() {
   const k = window.KatanaCtl;
   if (!k || pauseEl || !(k.paused || k.pause())) return;
-  ads().setBanner(true);
   pauseEl = el('div', 'overlay');
   const card = el('div', 'result-card pause-card');
   card.append(el('h2', '', L('一時停止', 'Paused')));
   const m = el('div', 'menu');
   m.append(
-    btn(L('再開', 'Resume'), 'primary big', () => withAd(() => {
+    btn(L('再開', 'Resume'), 'primary big', () => {
       closePause();
-      ads().setBanner(false);
       if (window.KatanaCtl) window.KatanaCtl.resume();
-    })),
-    btn(L('タイトルへ', 'Title'), '', () => withAd(() => { state = null; showTitle(); }))
+    }),
+    btn(L('タイトルへ', 'Title'), '', () => { state = null; showTitle(); })
   );
   card.append(m);
   pauseEl.append(card);
@@ -528,7 +533,7 @@ if (NATIVE && Capacitor.Plugins && Capacitor.Plugins.App) {
     if (pauseEl) { pauseEl.querySelector('.btn.primary').click(); return; }
     if (current === 'play' && window.KatanaCtl && window.KatanaCtl.active) { pauseGame(); return; }
     if (current === 'title') { Capacitor.Plugins.App.exitApp(); return; }
-    if (current === 'howto' || current === 'result') withAd(showTitle);
+    if (current === 'result') withAd(showTitle);
     else { state = null; showTitle(); }
   });
 }

@@ -61,7 +61,7 @@ python3 -m http.server 8000
 - ビルドは GitHub Actions（`.github/workflows/android.yml`）。`main` へ push するたびに APK を作り、Release `android-latest` の APK を差し替える
 - GitHub Secrets（`ANDROID_KEYSTORE_BASE64` など 4 つ）があれば、本番広告の署名付き AAB（Google Play 用）も作り、Artifact に上げる
 - 手元で作るとき：`npm ci` → `npm run android:sync` → `npm run android:open`（Android Studio）
-- 広告（AdMob）：バナーはタイトル・遊び方・一時停止・鑑定画面だけ。全画面広告は「鍛刀を始める」「タイトルへ戻る」「再開」「もう一振り打つ」のたび。リワード広告は焼割れのときの「焼き直し」（1 振り 1 回）
+- 広告（AdMob）：広告がゲームの中身より多くならないよう（AdMob のポリシー）、控えめにしています。バナーは鑑定の画面だけ。全画面広告は 1 振り打ち終えて鑑定の画面から次へ進むとき（「もう一振り打つ」「タイトルへ」・戻るボタン）だけで、前に出してから 3 分たつまでは出しません。タイトル・遊び方・作刀中・一時停止の画面には出しません。リワード広告は焼割れのときの「焼き直し」（1 振り 1 回、遊ぶ人が選んだときだけ）
 - アプリ用のビルド（`npm run build:app`）では、Web 版だけの部分（行末に `// @web-only` を付けた行）を取り除く
 
 ## ライセンス
